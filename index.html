@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png" type="image/png">
+    <meta name="theme-color" content="#007bff">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Push-Up Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Push-Up Tracker</h1>
+
+	<div class="theme-toggle">
+            <button id="theme-btn">🌙 Dark Mode</button>
+        </div>
+
+
+        <!-- Yearly Progress Ring -->
+        <div class="progress-container">
+            <div class="progress-ring">
+                <svg width="220" height="220" viewBox="0 0 220 220">
+                    <circle class="bg" cx="110" cy="110" r="100" />
+                    <circle class="progress" cx="110" cy="110" r="100" />
+                </svg>
+                <div class="progress-text">
+                    <div id="percentage">0%</div>
+                    <div id="current-total">0</div>
+                    <div>of <span id="goal-display">10000</span></div>
+                </div>
+            </div>
+
+            <div class="goal-input">
+                <label>Yearly Goal: <input type="number" id="goal" min="1" value="10000"></label>
+                <button id="save-goal">Save</button>
+            </div>
+        </div>
+
+
+            <!-- Weekly Goal & Progress -->
+            <div class="weekly-section">
+                <div class="weekly-goal-input">
+                    <label>Weekly Goal: <input type="number" id="weekly-goal" min="1" value="192"></label>
+                    <button id="save-weekly-goal">Save</button>
+                </div>
+                <div class="weekly-progress">
+                    <div class="progress-label">
+                        <span id="weekly-current">0</span> / <span id="weekly-target">192</span> 
+                        (<span id="weekly-percent">0%</span>)
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="weekly-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Streak Display -->
+        <div class="streak-section">
+            <span id="current-streak">🔥 Current Streak: 0 days</span> | 
+            <span id="longest-streak">Best: 0 days</span>
+        </div>
+
+
+        <!-- Quick Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="label">Today</div>
+                <div class="value" id="stat-today">0</div>
+            </div>
+            <div class="stat">
+                <div class="label">Week</div>
+                <div class="value" id="stat-week">0</div>
+            </div>
+            <div class="stat">
+                <div class="label">Month</div>
+                <div class="value" id="stat-month">0</div>
+            </div>
+            <div class="stat">
+                <div class="label">Year</div>
+                <div class="value" id="stat-year">0</div>
+            </div>
+        </div>
+
+
+
+        <!-- Today's Logging -->
+        <div class="today">
+            <h2>Today (<span id="today-date">Loading...</span>)</h2>
+            <input type="number" id="reps" min="0" placeholder="0" value="">
+            <button id="log">Log Push-Ups</button>
+        </div>
+
+
+
+        <!-- Summary -->
+        <div class="summary">
+            <h2>Year Total: <span id="total">0</span> push-ups</h2>
+            <h3>History (latest first)</h3>
+            <ul id="history"></ul>
+        </div>
+
+
+
+        <!-- Monthly Calendar -->
+        <div class="calendar-section">
+            <h2 id="calendar-month">January 2026</h2>
+            <div class="calendar">
+                <div class="weekdays">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div class="days" id="calendar-days"></div>
+
+
+
+        <!-- Edit Modal -->
+    	<div id="edit-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Edit Push-Ups for <span id="edit-date-display"></span></h3>
+            <input type="number" id="edit-reps" min="0" value="0">
+            <div class="modal-buttons">
+                <button id="save-edit">Save</button>
+                <button id="cancel-edit">Cancel</button>
+                <button id="delete-edit" style="background: #dc3545;">Set to 0 (Delete)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</body>
+</html>
